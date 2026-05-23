@@ -1,0 +1,40 @@
+<main class="info">
+  <a class="info__back" routerLink="/" aria-label="Volver a la pagina de inicio">
+    Volver al inicio
+  </a>
+
+  <header class="info__header">
+    <p class="info__eyebrow">Informacion</p>
+    <h1 class="info__title">Sobre esta aplicacion</h1>
+    <p class="info__subtitle">
+      Esta pagina resume el proposito de la aplicacion, sus componentes principales y los criterios de calidad que sigue.
+    </p>
+  </header>
+
+  <section class="info__grid" aria-label="Informacion de la aplicacion">
+    <app-card padding="large" elevated>
+      <h2 class="section-title" card-header>Objetivo</h2>
+      <p>
+        La aplicacion muestra una biblioteca de componentes reutilizables creada con Angular, formularios reactivos y
+        estado local basado en signals.
+      </p>
+    </app-card>
+
+    <app-card padding="large" variant="muted">
+      <h2 class="section-title" card-header>Componentes disponibles</h2>
+      <ul class="info-list">
+        <li>Botones con variantes, tamanos y estados de carga.</li>
+        <li>Campos de formulario con validacion y mensajes de ayuda.</li>
+        <li>Tarjetas, switches y radios para construir interfaces consistentes.</li>
+      </ul>
+    </app-card>
+
+    <app-card padding="large" variant="outlined">
+      <h2 class="section-title" card-header>Calidad</h2>
+      <p>
+        La estructura prioriza componentes pequenos, rutas lazy, estilos encapsulados, contraste suficiente y navegacion
+        accesible por teclado.
+      </p>
+    </app-card>
+  </section>
+</main>

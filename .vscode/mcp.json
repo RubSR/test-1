@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "devia-kanban": {
+      "command": "G:\\saaaaaaas\\devia\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "G:\\saaaaaaas\\devia\\apps\\desktop\\dist\\main\\src-main\\features\\sdd\\mcp-server\\server.js",
+        "--devia-dir",
+        "C:\\Users\\ruben\\.devia-app",
+        "--project",
+        "G:\\saaaaaaas\\test\\test-1"
+      ],
+      "__devia_managed": "devia-kanban",
+      "env": {
+        "ELECTRON_RUN_AS_NODE": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+<main class="home">
+  <header class="home__header">
+    <div>
+      <h1 class="home__title">Component Library</h1>
+      <p class="home__subtitle">Showcase de componentes reutilizables con Angular Signals</p>
+    </div>
+    <a class="home__info-link" routerLink="/info">Ver informacion</a>
+  </header>
+
+  <div class="home__grid">
+
+    <!-- Formulario de contacto -->
+    <app-card padding="large" elevated>
+      <h2 class="section-title" card-header>Formulario</h2>
+
+      <div class="form-group">
+        <app-input
+          label="Correo electrónico"
+          type="email"
+          placeholder="nombre@ejemplo.com"
+          hint="Nunca compartiremos tu email"
+          errorMessage="Introduce un email válido"
+          [formControl]="emailControl"
+        />
+      </div>
+
+      <div class="form-group">
+        <app-input
+          label="Nombre completo"
+          placeholder="Tu nombre"
+          prefixIcon="👤"
+        />
+      </div>
+
+      <div class="form-group">
+        <app-input
+          label="Contraseña"
+          type="password"
+          placeholder="Mínimo 8 caracteres"
+          required
+        />
+      </div>
+
+      <div card-footer>
+        <app-button
+          label="Enviar"
+          type="submit"
+          [loading]="loadingDemo()"
+          (buttonClick)="onSubmit()"
+        />
+        <app-button label="Cancelar" variant="secondary" />
+      </div>
+    </app-card>
+
+    <!-- Preferencias -->
+    <app-card padding="large">
+      <h2 class="section-title" card-header>Preferencias</h2>
+
+      <div class="prefs-group">
+        <app-switch
+          label="Notificaciones"
+          description="Recibe alertas en tiempo real"
+          [(checked)]="notificationsEnabled"
+        />
+        <app-switch label="Modo oscuro" description="Interfaz en tonos oscuros" />
+        <app-switch label="Sincronización automática" />
+      </div>
+
+      <div card-footer>
+        <p class="status-text">
+          Notificaciones: <strong>{{ notificationsEnabled() ? 'activadas' : 'desactivadas' }}</strong>
+        </p>
+      </div>
+    </app-card>
+
+    <!-- Plan de suscripción -->
+    <app-card padding="large" variant="outlined">
+      <h2 class="section-title" card-header>Plan de suscripción</h2>
+
+      <app-radio-group name="plan" [(value)]="plan">
+        <app-radio value="starter">Starter — Gratis</app-radio>
+        <app-radio value="pro">Pro — 9 €/mes</app-radio>
+        <app-radio value="enterprise">Enterprise — 49 €/mes</app-radio>
+      </app-radio-group>
+
+      <div card-footer>
+        <app-button
+          label="Cambiar plan"
+          variant="secondary"
+          size="small"
+        />
+        <p class="status-text">Plan actual: <strong>{{ plan() }}</strong></p>
+      </div>
+    </app-card>
+
+    <!-- Variantes de botones -->
+    <app-card padding="large" variant="muted">
+      <h2 class="section-title" card-header>Botones</h2>
+
+      <div class="button-row">
+        <app-button label="Primary" variant="primary" />
+        <app-button label="Secondary" variant="secondary" />
+        <app-button label="Danger" variant="danger" />
+      </div>
+
+      <div class="button-row">
+        <app-button label="Small" size="small" />
+        <app-button label="Medium" size="medium" />
+        <app-button label="Large" size="large" />
+      </div>
+
+      <div class="button-row">
+        <app-button label="Cargando" loading />
+        <app-button label="Desactivado" disabled />
+      </div>
+    </app-card>
+
+  </div>
+</main>
